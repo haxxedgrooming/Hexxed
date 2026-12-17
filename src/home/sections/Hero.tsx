@@ -33,14 +33,20 @@ export function Hero({ gridSpacing, gridSpotlight, onAdd, onBuyNow, onBuyTrio, o
   useEffect(() => {
     let cancelled = false
     // three.js is ~500 KB: fetch it after first paint instead of blocking it.
-    import('../../three/HeroScene').then(({ HeroScene }) => {
-      if (!cancelled && sceneCanvas.current) scene.current = new HeroScene(sceneCanvas.current)
-    })
+    const start = () => {
+      if (cancelled) return
+      import('../../three/HeroScene').then(({ HeroScene }) => {
+        if (!cancelled && sceneCanvas.current) scene.current = new HeroScene(sceneCanvas.current)
+      })
+    }
+    const useIdle = 'requestIdleCallback' in window
+    const idleHandle = useIdle ? window.requestIdleCallback(start, { timeout: 1200 }) : window.setTimeout(start, 300)
     grid.current = new DotGrid(gridCanvas.current!, gridSpacing, gridSpotlight)
     const onMove = (e: MouseEvent) => { pointer.current = { mx: e.clientX / innerWidth - 0.5, my: e.clientY / innerHeight - 0.5 } }
     window.addEventListener('mousemove', onMove)
     return () => {
       cancelled = true
+      if (useIdle) window.cancelIdleCallback(idleHandle); else window.clearTimeout(idleHandle)
       window.removeEventListener('mousemove', onMove)
       scene.current?.dispose(); scene.current = null
       grid.current?.dispose(); grid.current = null

@@ -68,6 +68,53 @@ export function HomeReviews() {
     if (a && d) a.currentTime = d
   }, [])
 
+  // Swipe / drag the cards sideways (touch and mouse). The auto-scroll pauses while a finger is down and resumes after.
+  useEffect(() => {
+    const host = rail.current, el = track.current
+    if (!host || !el) return
+    let startX = 0, startTime = 0, dragging = false, moved = false
+    let anim: Animation | undefined
+
+    const down = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      anim = el.getAnimations()[0]
+      if (!anim) return // reduced motion: the row scrolls natively instead
+      dragging = true; moved = false
+      startX = e.clientX
+      startTime = Number(anim.currentTime)
+      anim.pause()
+    }
+    const move = (e: PointerEvent) => {
+      if (!dragging || !anim) return
+      const dx = e.clientX - startX
+      if (!moved && Math.abs(dx) > 6) { moved = true; try { host.setPointerCapture(e.pointerId) } catch { /* pointer already gone */ } }
+      if (!moved) return
+      const dur = Number(anim.effect?.getTiming().duration)
+      // Finger moves left (dx < 0) => cards move left => the animation advances.
+      anim.currentTime = startTime - (dx / (el.scrollWidth / 2)) * dur
+    }
+    const up = () => {
+      if (!dragging) return
+      dragging = false
+      anim?.play()
+    }
+    // A drag must not also count as a tap on a card link.
+    const click = (e: MouseEvent) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false } }
+
+    host.addEventListener('pointerdown', down)
+    host.addEventListener('pointermove', move)
+    host.addEventListener('pointerup', up)
+    host.addEventListener('pointercancel', up)
+    host.addEventListener('click', click, true)
+    return () => {
+      host.removeEventListener('pointerdown', down)
+      host.removeEventListener('pointermove', move)
+      host.removeEventListener('pointerup', up)
+      host.removeEventListener('pointercancel', up)
+      host.removeEventListener('click', click, true)
+    }
+  }, [])
+
   /** Move the rail one card left (-1) or right (+1): glide the running animation, or scroll when motion is reduced. */
   const nudge = (dir: -1 | 1) => {
     const el = track.current, a = el?.getAnimations()[0]

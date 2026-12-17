@@ -546,3 +546,51 @@ a.card__name { color: var(--ink) } a.card__media { display: grid }
 .ig__id b { overflow-wrap: anywhere }
 @media (max-width: 860px) { .ig__grid { grid-template-columns: minmax(0, 1fr) } .ig__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 380px) { .ig__profile { padding: 22px 18px } .ig__avatar { width: 60px; height: 60px } .ig__id b { font-size: 16px } }
+
+/* Review rail: swipe sideways, but let the page still scroll vertically. */
+.rail { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none }
+.rail:active { cursor: grabbing }
+.rcard img { -webkit-user-drag: none; user-drag: none }
+
+/* ── Footer info block (legal, contact, trust points, copyright) ── */
+.finfo { position: relative; z-index: 3; max-width: 1200px; margin: 0 auto; padding: clamp(32px, 5vw, 56px) clamp(20px, 5vw, 72px) 26px; display: flex; flex-direction: column; gap: 28px }
+.finfo__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px clamp(32px, 6vw, 96px) }
+.finfo__label { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; opacity: .55; margin-bottom: 14px }
+.finfo__link { display: block; width: fit-content; font-size: clamp(17px, 2vw, 20px); line-height: 1.3; padding: 9px 0; color: inherit }
+.finfo__link:hover { text-decoration: underline }
+.finfo__text { margin: 0 0 8px; font-size: 15px; line-height: 1.7; opacity: .6 }
+.finfo__text a { color: inherit }
+.finfo__text a:hover { text-decoration: underline }
+.finfo__rule { width: 100%; border: none; border-top: 1px solid currentColor; opacity: .18; margin: 0 }
+.finfo__trust { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 15px; opacity: .8 }
+.finfo__trust li { display: flex; align-items: center; gap: 12px }
+.finfo__trust li::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--finfo-dot, var(--yellow)); flex: none }
+.finfo__copy { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .5; margin-top: -10px }
+.finfo__copy + .finfo__copy { margin-top: -18px }
+.footer .finfo { color: var(--paper) }
+.footer__bottom { padding-top: 0 }
+
+
+
+/* ── Co-founders: three notes in one frame ─────────────────── */
+.cfs { padding: 0 var(--gutter) var(--section-y) }
+.cfs__panel { max-width: 1320px; margin: 0 auto; background: var(--ink); color: var(--paper); border-radius: clamp(24px, 3vw, 40px); padding: clamp(28px, 4.5vw, 64px); display: flex; flex-direction: column; gap: clamp(28px, 4vw, 56px); overflow: hidden }
+.cfs__head { display: flex; flex-direction: column; gap: 14px }
+.cfs__h { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6vw, 96px); line-height: .95; letter-spacing: -.015em }
+.cfs__h em { font-style: italic; color: var(--yellow) }
+.cfs__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); align-items: start }
+.cfs__card { display: flex; flex-direction: column; gap: 14px; background: rgba(238, 237, 232, .05); border: 1px solid rgba(238, 237, 232, .12); border-radius: 28px; padding: clamp(18px, 2vw, 28px) clamp(18px, 2vw, 28px) clamp(22px, 2.4vw, 34px); height: 100% }
+.cfs__photo { position: relative; aspect-ratio: 4 / 4.2; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; border-radius: 20px; background: rgba(238, 237, 232, .06) }
+.cfs__arc { position: absolute; left: 50%; bottom: -34%; width: 92%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: var(--yellow) }
+.cfs__photo img { position: relative; height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; display: block }
+.cfs__photo--crop img { width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: bottom; -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, #000 84%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, #000 84%, transparent); mask-composite: intersect }
+.cfs__who { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.cfs__who b { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.4vw, 34px); line-height: 1 }
+.cfs__who span { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--yellow) }
+.cfs__title { margin: 6px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.02 }
+.cfs__title em { font-style: italic; color: var(--yellow) }
+.cfs__body { display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; line-height: 1.6; color: var(--on-dark-muted) }
+.cfs__body p { margin: 0 }
+.cfs__body .cfs__lead { color: var(--paper); font-size: 15.5px }
+.cfs__quote { margin: 4px 0 0; padding-left: 14px; border-left: 3px solid var(--yellow); font-family: var(--serif); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.22; color: var(--paper) }
+@media (max-width: 1000px) { .cfs__grid { grid-template-columns: 1fr } .cfs__photo { aspect-ratio: 4 / 3.6; max-height: 420px } }

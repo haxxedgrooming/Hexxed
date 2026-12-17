@@ -7,6 +7,7 @@ import { Born, Crew, Introducing, Marquee, OriginStory, Standard } from './secti
 import { Bench, Looks, Match } from './sections/Shop'
 import { InMotion } from './sections/Motion'
 import { Founder } from './sections/Founder'
+import { CoFounder } from './sections/CoFounder'
 import { HomeReviews } from './sections/Reviews'
 import { InstagramFeed } from './sections/Instagram'
 import { BagDrawer, Footer, Nav, OfferBar, Toast, WhatsAppButton } from './sections/Chrome'
@@ -54,6 +55,7 @@ export function HomePage({ tweaks: overrides }: { tweaks?: Partial<Tweaks> }) {
       <InstagramFeed />
       <OriginStory />
       <Founder more />
+      <CoFounder />
       <Footer />
       <BagDrawer open={bag.open} cart={bag.cart} totals={bag.totals} onClose={closeBag} onQty={bag.setQty} onCheckout={bag.checkout} prepaid={bag.prepaid} onPrepaid={bag.setPrepaid} />
       <Toast message={bag.toast} />

@@ -2,9 +2,9 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { PRICE, PRODUCTS, inr, type Product } from '../home/data'
 import { Match } from '../home/sections/Shop'
-import { INSTAGRAM_URL, SUPPORT, YOUTUBE_URL } from '../contact'
+import { INSTAGRAM_URL, YOUTUBE_URL } from '../contact'
 import { Doodle } from './Doodle'
-import { OfferBar } from '../home/sections/Chrome'
+import { FooterInfo, OfferBar } from '../home/sections/Chrome'
 import { Shell } from './Pages'
 import './catalog.css'
 
@@ -50,7 +50,6 @@ function Catalog({ bag }: { bag: BagApi }) {
   const [filter, setFilter] = useState('any')
   const [open, setOpen] = useState(false)
   const [wish, setWish] = useState<string[]>(loadWish)
-  const [email, setEmail] = useState('')
   const grid = useRef<HTMLDivElement>(null)
 
   const list = useMemo(() => {
@@ -86,13 +85,6 @@ function Catalog({ bag }: { bag: BagApi }) {
     })
     return () => ctx.revert()
   }, [])
-
-  const subscribe = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!email.trim()) return
-    bag.flash('Prototype only — no newsletter is connected yet')
-    setEmail('')
-  }
 
   return (
     <>
@@ -169,20 +161,10 @@ function Catalog({ bag }: { bag: BagApi }) {
           <div className="ct-foot__brand">
             <img src="/assets/haxxed-logo.png" alt="HAXXED Grooming & Co." />
             <div className="ct-about"><b>HAXXED GROOMING CO.</b><p>We offer a wide range of products, including hair styling, beard nourishing, and skin care products, and we hope to continue growing with the youth of India. Our goal is to provide the best quality products and become the “best partner” brand for men.</p></div>
-            <address className="ct-addr">
-              <a href={'mailto:' + SUPPORT.email}>{SUPPORT.email}</a>
-              <span>{SUPPORT.phones.map(([l, t], i) => <span key={t}>{i ? ' / ' : ''}<a href={'tel:' + t}>{l}</a></span>)}</span>
-              <span>{SUPPORT.hours}</span>
-              <span>{SUPPORT.address}</span>
-            </address>
             <div className="ct-social"><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a><a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a></div>
           </div>
-          <form className="ct-foot__sub" onSubmit={subscribe}>
-            <h2>Subscribe</h2>
-            <label><input type="email" placeholder="you@email.com" value={email} onChange={e => setEmail(e.target.value)} aria-label="Email address" /><button type="submit" aria-label="Subscribe"><Arrow /></button></label>
-          </form>
         </div>
-        <div className="ct-foot__legal"><a href="/privacy.html">Privacy policy</a><a href="/refund.html">Refund policy</a><a href="/terms.html">Terms of service</a><span>© 2026 HAXXED Grooming Co.</span></div>
+        <FooterInfo />
       </footer>
     </div>
     </>

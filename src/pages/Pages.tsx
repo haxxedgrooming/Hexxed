@@ -4,6 +4,7 @@ import { EMAIL, whatsappUrl } from '../contact'
 import { Doodle } from './Doodle'
 import { Preloader } from '../home/sections/Preloader'
 import { Founder } from '../home/sections/Founder'
+import { CoFounder } from '../home/sections/CoFounder'
 import { Reveal } from '../home/motion'
 import { Crew, Introducing, Standard } from '../home/sections/Story'
 import { BagDrawer, Footer, Nav, OfferBar, Toast, WhatsAppButton } from '../home/sections/Chrome'
@@ -89,6 +90,7 @@ export function StoryPage() {
           <Head eyebrow="Our story" title={<>Why we <span className="hl">exist.</span></>} />
           <FullStory />
           <Founder />
+          <CoFounder />
           <Introducing />
           <Standard />
           <Crew />

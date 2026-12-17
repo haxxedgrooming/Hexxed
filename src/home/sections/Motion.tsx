@@ -28,7 +28,7 @@ function Film({ film, i }: { film: (typeof FILMS)[number]; i: number }) {
   return (
     <Reveal delay={i * 110} className="film">
       <div className="film__frame">
-        <video ref={ref} src={film.src} poster={film.poster} muted loop playsInline preload="metadata" aria-label={film.label} />
+        <video ref={ref} src={film.src} poster={film.poster} muted loop playsInline preload="none" aria-label={film.label} />
         <span className="film__tag">{String(i + 1).padStart(2, '0')} — {film.label}</span>
       </div>
       {product && (

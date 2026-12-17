@@ -51,6 +51,38 @@ function hop(e: ReactMouseEvent<HTMLSpanElement>) {
   ], { duration: 750, easing: 'cubic-bezier(.2,.8,.2,1)' })
 }
 
+/** Legal, contact, trust points and copyright. Takes its colours from the surrounding footer. */
+export function FooterInfo() {
+  return (
+    <div className="finfo">
+      <div className="finfo__cols">
+        <div>
+          <div className="finfo__label">Legal</div>
+          <a href="/privacy.html" className="finfo__link">Privacy policy</a>
+          <a href="/refund.html" className="finfo__link">Refund policy</a>
+          <a href="/terms.html" className="finfo__link">Terms of service</a>
+        </div>
+        <div>
+          <div className="finfo__label">Get in touch</div>
+          <a href={'mailto:' + SUPPORT.email} className="finfo__link">{SUPPORT.email}</a>
+          <p className="finfo__text">{SUPPORT.phones.map(([label, tel], i) => <span key={tel}>{i ? ' / ' : ''}<a href={'tel:' + tel}>{label}</a></span>)}</p>
+          <p className="finfo__text">{SUPPORT.address}</p>
+          <p className="finfo__text">{SUPPORT.hours}</p>
+        </div>
+      </div>
+      <hr className="finfo__rule" />
+      <ul className="finfo__trust">
+        <li>Secure checkout</li>
+        <li>Dispatched within 1–2 working days</li>
+        <li>Free shipping across India</li>
+      </ul>
+      <hr className="finfo__rule" />
+      <div className="finfo__copy">© 2026 HAXXED Grooming Co. All rights reserved.</div>
+      <div className="finfo__copy">Made in India</div>
+    </div>
+  )
+}
+
 export function Footer() {
   const rootRef = useRef<HTMLElement>(null)
   const boxRef = useRef<HTMLDivElement>(null)
@@ -101,16 +133,6 @@ export function Footer() {
           <a href="/shipping.html" className="footer__link">Shopping info</a>
           <a href="/faq.html" className="footer__link">FAQ</a>
           <a href="/contact.html" className="footer__link">Contact</a>
-          <a href="/privacy.html" className="footer__link">Privacy policy</a>
-          <a href="/refund.html" className="footer__link">Refund policy</a>
-          <a href="/terms.html" className="footer__link">Terms of service</a>
-        </Reveal>
-        <Reveal as="nav" delay={240} className="footer__col footer__col--contact">
-          <div className="footer__label">Contact information</div>
-          <a href={'mailto:' + SUPPORT.email} className="footer__link">{SUPPORT.email}</a>
-          {SUPPORT.phones.map(([label, tel]) => <a key={tel} href={'tel:' + tel} className="footer__link">{label}</a>)}
-          <div className="footer__text">{SUPPORT.hours}</div>
-          <div className="footer__text">{SUPPORT.address}</div>
         </Reveal>
       </div>
 
@@ -124,7 +146,8 @@ export function Footer() {
         </div>
         <div className="footer__fade" aria-hidden="true" />
       </div>
-      <div className="footer__bottom"><span>Clean styling · Made in India</span><a href="#top">Back to top ↑</a></div>
+      <FooterInfo />
+      <div className="footer__bottom"><span /><a href="#top">Back to top ↑</a></div>
     </footer>
   )
 }
